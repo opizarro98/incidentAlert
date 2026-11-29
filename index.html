@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCONEL | Sistema de Notificación y Control de Incidentes de Distribuidoras — Prototipo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230B2545' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <!-- Cabecera institucional (común a todas las pantallas) -->
+  <header class="cabecera">
+    <div class="cabecera-franja">
+      <span><span class="punto-vivo"></span> REPÚBLICA DEL ECUADOR · Agencia de Regulación y Control de Electricidad</span>
+      <span class="etiqueta-proto">PROTOTIPO DEMOSTRATIVO · datos simulados · sin conexión a servidores</span>
+    </div>
+    <div class="cabecera-principal">
+      <img src="assets/banner_arconel.png" alt="El Nuevo Ecuador — Agencia de Regulación y Control de Electricidad" class="cabecera-logo" />
+      <div class="cabecera-titulo">
+        <strong>Sistema de Notificación y Control de Incidentes</strong>
+        <span>Eventos de fuerza mayor o caso fortuito de las empresas distribuidoras · Reg. Nro. ARCONEL 008/24, art. 20</span>
+      </div>
+      <div id="cabecera-usuario" class="cabecera-usuario"></div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal: la aplicación se dibuja aquí -->
+  <div id="app"></div>
+
+  <footer class="pie">
+    <span>ARCONEL · Prototipo funcional para la Dirección General · Año 2026</span>
+    <span>Transparencia · Eficiencia · Trazabilidad</span>
+  </footer>
+
+  <!-- Visor de documentos -->
+  <div id="visor" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja modal-doc">
+      <div class="modal-barra">
+        <div><small id="visor-tipo">Documento</small><strong id="visor-titulo">—</strong></div>
+        <div class="modal-acciones">
+          <button type="button" class="btn btn-claro" onclick="Docs.imprimirActual()">🖨 Imprimir / Guardar PDF</button>
+          <button type="button" class="btn btn-claro" onclick="Docs.descargarActual()">⬇ Descargar</button>
+          <button type="button" class="btn-cerrar" onclick="Docs.cerrar()" aria-label="Cerrar">×</button>
+        </div>
+      </div>
+      <div id="visor-cuerpo" class="visor-cuerpo"></div>
+    </div>
+  </div>
+
+  <!-- Diálogo de confirmación / firma -->
+  <div id="dialogo" class="modal oculto" role="dialog" aria-modal="true">
+    <div class="modal-caja modal-chica">
+      <div class="modal-barra"><strong id="dialogo-titulo">Confirmar</strong></div>
+      <div id="dialogo-cuerpo" class="dialogo-cuerpo"></div>
+      <div class="dialogo-pie">
+        <button type="button" class="btn btn-claro" id="dialogo-cancelar">Cancelar</button>
+        <button type="button" class="btn btn-primario" id="dialogo-aceptar">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de imágenes de evidencia -->
+  <div id="visor-img" class="modal oculto" onclick="this.classList.add('oculto')">
+    <figure class="visor-img-caja"><img id="visor-img-src" alt="Evidencia" /><figcaption id="visor-img-pie"></figcaption></figure>
+  </div>
+
+  <div id="avisos" class="avisos"></div>
+
+  <!-- Panel de demostración (cambio rápido de usuario, fecha simulada, reinicio de datos) -->
+  <div id="panel-demo" class="panel-demo oculto"></div>
+
+  <script src="js/catalogos.js"></script>
+  <script src="js/nucleo.js"></script>
+  <script src="js/documentos.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/etapas.js"></script>
+  <script>App.iniciar();</script>
+</body>
+</html>

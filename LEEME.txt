@@ -1,0 +1,21 @@
+PROTOTIPO · SISTEMA DE NOTIFICACIÓN Y CONTROL DE INCIDENTES · ARCONEL
+=====================================================================
+
+CÓMO USARLO
+  1. Abra index.html con doble clic (Edge, Chrome o Firefox). No necesita internet ni servidor.
+  2. En la pantalla de inicio use los accesos de un clic de los usuarios de prueba:
+       Distribuidora CENTROSUR : centrosur_cf     / CfCentrosur2026!
+       Técnico ARCONEL         : tecnico.arconel  / Tecnico2026!
+       Jurídico ARCONEL        : juridico.arconel / Juridico2026!
+  3. Botón «Panel de demostración» (abajo a la izquierda): cambiar de usuario,
+     simular la fecha, cambiar entre días hábiles y calendario, restablecer los datos.
+  4. Guion sugerido: menú «Proceso y ayuda».
+
+NOTAS
+  - Los datos se guardan en el navegador (localStorage). «Restablecer datos» vuelve al estado inicial.
+  - Las firmas electrónicas y la autenticación son simuladas.
+  - Configuración editable (plazos, firmantes por defecto, destinatario): objeto CONFIG en js/nucleo.js.
+  - El caso CENTROSUR-CF-2026-0001 reproduce el expediente real del alimentador 0527;
+    sus PDF originales están en evidencias/caso_0527/.
+
+Informe completo: ..\02_Informe_de_Implementacion.md
